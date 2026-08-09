@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NURVA - Screen Time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EAF3FF;--surface:#FFFFFF;--primary:#2E6BF2;--primary-dark:#17399E;--primary-light:#E6EFFE;
+    --success:#2FA872;--success-dark:#1F7C54;--success-bg:#E3F6EC;
+    --warning:#F0A93E;--warning-dark:#B0700E;--warning-bg:#FFF2DD;
+    --text:#182338;--muted:#6C7A93;--border:#E2EAF8;
+    --radius-lg:24px;--radius-md:16px;
+    --shadow:0 12px 30px rgba(23,57,158,0.09);--shadow-sm:0 4px 12px rgba(23,57,158,0.06);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);padding-bottom:60px;position:relative;overflow-x:hidden;}
+  body::before,body::after{content:'';position:fixed;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0;}
+  body::before{width:260px;height:260px;background:var(--success);opacity:.10;top:-60px;right:-80px;}
+  body::after{width:280px;height:280px;background:var(--warning);opacity:.08;bottom:20px;left:-100px;}
+  h1,h2,h3,h4{font-family:'Baloo 2',sans-serif;margin:0;}
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px;position:relative;z-index:1;}
+  .hero{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);border-radius:0 0 32px 32px;padding:18px 18px 50px;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(23,57,158,0.22);}
+  .hero-inner{max-width:520px;margin:0 auto;position:relative;z-index:1;}
+  .topbar{display:flex;align-items:center;gap:12px;}
+  .back-btn{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;text-decoration:none;}
+  .back-btn:hover{background:rgba(255,255,255,0.25);}
+  .hero-title{color:#fff;font-size:20px;}
+  .lang-switch{position:relative;margin-left:auto;}
+  .lang-btn{display:flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.1);color:#fff;font-size:12px;font-weight:700;padding:7px 11px;border-radius:999px;cursor:pointer;}
+  .lang-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--border);padding:6px;min-width:190px;z-index:20;}
+  .lang-menu.open{display:block;}
+  .lang-option{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:11px;font-size:12.5px;font-weight:600;color:var(--text);cursor:pointer;}
+  .lang-option:hover{background:var(--primary-light);}
+  .lang-option.active{background:var(--primary-light);color:var(--primary-dark);}
+  .lang-option.disabled{color:var(--muted);cursor:not-allowed;}
+  .lang-soon{font-size:9px;font-weight:700;background:var(--warning-bg);color:var(--warning-dark);padding:2px 6px;border-radius:999px;}
+  .overlap{margin-top:-34px;}
+  .card{background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow);border:1px solid var(--border);padding:20px;margin-bottom:16px;}
+  .card-title{font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:12px;}
+  .big-stat{text-align:center;padding:6px 0 10px;}
+  .big-stat .val{font-family:'Baloo 2',sans-serif;font-size:38px;font-weight:700;color:var(--primary-dark);}
+  .big-stat .lbl{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:4px;}
+  .limit-row{display:flex;gap:10px;margin-top:14px;}
+  .limit-field{flex:1;border:1.5px solid var(--border);border-radius:12px;padding:11px 13px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;background:#FAFCFF;color:var(--text);}
+  .limit-field:focus{outline:none;border-color:var(--primary);}
+  .btn{border:none;border-radius:12px;padding:11px 16px;font-weight:700;font-size:13px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;background:var(--primary);color:#fff;}
+  .btn:hover{background:var(--primary-dark);}
+  .chart-row{display:flex;align-items:flex-end;gap:8px;height:120px;margin:14px 0 6px;}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
+  .bar{width:100%;border-radius:8px 8px 3px 3px;background:var(--primary-light);}
+  .bar.today{background:var(--primary);}
+  .bar-label{font-size:10px;color:var(--muted);font-weight:700;margin-top:6px;}
+  .app-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+  .app-row:last-child{border-bottom:none;}
+  .app-icon{width:38px;height:38px;border-radius:11px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .app-name{font-weight:700;font-size:13.5px;}
+  .app-time{font-size:11.5px;color:var(--muted);margin-top:1px;}
+  .app-bar-wrap{flex:1;height:6px;background:var(--primary-light);border-radius:6px;margin-left:auto;max-width:80px;}
+  .app-bar-fill{height:100%;border-radius:6px;background:var(--primary);}
+  .extra-desc{font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.6;margin:0 0 12px;}
+  .extra-bonus{font-size:11.5px;color:var(--success-dark);font-weight:700;margin-top:10px;text-align:center;min-height:14px;}
+  .quiz-question{font-family:'Baloo 2',sans-serif;font-size:24px;font-weight:700;text-align:center;color:var(--primary-dark);background:var(--primary-light);border-radius:14px;padding:16px;margin-bottom:12px;}
+  .quiz-sub{font-size:11.5px;color:var(--muted);font-weight:600;text-align:center;margin:-4px 0 12px;}
+  .quiz-error,.code-error{color:#C24545;font-size:12px;font-weight:600;margin-top:8px;min-height:14px;text-align:center;}
+  .code-info{font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.6;margin:0 0 12px;background:var(--warning-bg);color:var(--warning-dark);padding:12px 14px;border-radius:13px;}
+  .locked-box{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 4px 4px;}
+  .locked-icon{font-size:34px;margin-bottom:8px;}
+  .locked-msg{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.6;}
+  .extra-row{display:flex;gap:10px;}
+  .extra-row .limit-field{flex:1;}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--text);color:#fff;padding:11px 20px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:all .25s ease;pointer-events:none;z-index:50;box-shadow:0 8px 20px rgba(0,0,0,.2);}
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="topbar">
+      <a class="back-btn" href="javascript:history.back()">←</a>
+      <div class="hero-title" data-i18n="pageTitle">Screen Time</div>
+      <div class="lang-switch">
+        <button class="lang-btn" onclick="toggleLangMenu()">🌐 <span id="langCode">EN</span></button>
+        <div class="lang-menu" id="langMenu">
+          <div class="lang-option" id="langOptEn" onclick="setLang('en')">🇬🇧 English</div>
+          <div class="lang-option" id="langOptId" onclick="setLang('id')">🇮🇩 Bahasa Indonesia</div>
+          <div class="lang-option disabled">🇪🇸 Español <span class="lang-soon">Soon</span></div>
+          <div class="lang-option disabled">🇫🇷 Français <span class="lang-soon">Soon</span></div>
+          <div class="lang-option disabled">🇨🇳 中文 <span class="lang-soon">Soon</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap overlap">
+  <div class="card">
+    <div class="big-stat">
+      <div class="val" id="todayValue">0m</div>
+      <div class="lbl" data-i18n="todayLbl">Today's screen time</div>
+    </div>
+    <div class="chart-row" id="chartRow"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" data-i18n="setLimitTitle">Set daily limit</div>
+    <div class="limit-row">
+      <input class="limit-field" type="number" id="limitInput" min="10" max="720" data-i18n-placeholder="limitPlaceholder" placeholder="Minutes per day">
+      <button class="btn" onclick="saveLimit()" data-i18n="saveBtn">Save</button>
+    </div>
+  </div>
+
+  <div class="card" id="extraTimeCard">
+    <div class="card-title" data-i18n="extraTitle">Request extra time</div>
+
+    <div id="extraIdle">
+      <p class="extra-desc" id="extraDesc"></p>
+      <button class="btn" style="width:100%" id="extraBtn" onclick="startExtraRequest()"></button>
+      <div class="extra-bonus" id="extraBonusInfo"></div>
+    </div>
+
+    <div id="extraQuiz" style="display:none">
+      <p class="quiz-sub" id="quizSub"></p>
+      <div class="quiz-question" id="quizQuestion"></div>
+      <div class="extra-row">
+        <input class="limit-field" type="number" id="quizAnswer" data-i18n-placeholder="quizPlaceholder" placeholder="Your answer">
+        <button class="btn" onclick="submitQuizAnswer()" data-i18n="quizSubmit">Answer</button>
+      </div>
+      <div class="quiz-error" id="quizError"></div>
+    </div>
+
+    <div id="extraCode" style="display:none">
+      <p class="code-info" id="codeInfo"></p>
+      <div class="extra-row">
+        <input class="limit-field" type="text" maxlength="4" inputmode="numeric" id="codeInput" data-i18n-placeholder="codePlaceholder" placeholder="1234">
+        <button class="btn" onclick="submitCode()" data-i18n="codeSubmit">Confirm</button>
+      </div>
+      <div class="code-error" id="codeError"></div>
+    </div>
+
+    <div id="extraLocked" style="display:none" class="locked-box">
+      <div class="locked-icon">🔒</div>
+      <div class="locked-msg" id="lockedMsg"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" data-i18n="breakdownTitle">Today's app breakdown</div>
+    <div id="appList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const I18N = {
+  en:{ pageTitle:"Screen Time", todayLbl:"Today's screen time", setLimitTitle:"Set daily limit",
+    limitPlaceholder:"Minutes per day", saveBtn:"Save", breakdownTitle:"Today's app breakdown",
+    days:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], limitSaved:(m)=>`Daily limit set to ${m} minutes`,
+    extraTitle:"Request extra time",
+    extraDescStage0:"Out of time? Solve a quick question to earn 10 extra minutes.",
+    extraDescStage1:"Need a bit more? Solve one more question, then ask your parent for the confirmation code to earn 15 extra minutes.",
+    extraDescDone:"You've used up today's extra time requests. Come back tomorrow!",
+    extraBtnStage0:"⏰ Ask for +10 minutes",
+    extraBtnStage1:"⏰ Ask for +15 minutes",
+    extraBtnDone:"No more requests today",
+    bonusInfo:(m)=>`✅ +${m} extra minutes added today`,
+    quizSub:"Answer correctly to earn extra time:",
+    quizPlaceholder:"Your answer",
+    quizSubmit:"Answer",
+    quizWrong:"Not quite — try again!",
+    codeInfo:"🔐 A confirmation code was sent to your parent's Notifications. Ask them for it and enter it below.",
+    codePlaceholder:"1234",
+    codeSubmit:"Confirm",
+    codeWrong:"Wrong code — ask your parent again.",
+    toastBonus10:"+10 minutes added! Enjoy 🎉",
+    toastBonus15:"+15 minutes added! Enjoy 🎉",
+    toastCodeSent:"Confirmation code sent to your parent's notifications",
+    lockedMsg:"You've already asked for extra time twice today. You can ask again tomorrow.",
+    notifExtraTitle:"Extra time confirmation code",
+    notifExtraDesc:"Enter code 1234 on your child's device to approve 15 extra minutes.",
+    justNow:"Just now"
+  },
+  id:{ pageTitle:"Screen Time", todayLbl:"Screen time hari ini", setLimitTitle:"Atur batas harian",
+    limitPlaceholder:"Menit per hari", saveBtn:"Simpan", breakdownTitle:"Rincian aplikasi hari ini",
+    days:['Sen','Sel','Rab','Kam','Jum','Sab','Min'], limitSaved:(m)=>`Batas harian diatur ke ${m} menit`,
+    extraTitle:"Minta waktu tambahan",
+    extraDescStage0:"Waktu habis? Jawab satu soal dulu untuk dapat tambahan 10 menit.",
+    extraDescStage1:"Mau tambahan lagi? Jawab satu soal lagi, lalu minta kode konfirmasi ke orang tuamu untuk dapat tambahan 15 menit.",
+    extraDescDone:"Jatah minta waktu tambahan hari ini sudah habis. Coba lagi besok ya!",
+    extraBtnStage0:"⏰ Minta tambahan 10 menit",
+    extraBtnStage1:"⏰ Minta tambahan 15 menit",
+    extraBtnDone:"Jatah hari ini habis",
+    bonusInfo:(m)=>`✅ +${m} menit tambahan sudah didapat hari ini`,
+    quizSub:"Jawab dengan benar untuk mendapat waktu tambahan:",
+    quizPlaceholder:"Jawabanmu",
+    quizSubmit:"Jawab",
+    quizWrong:"Belum tepat — coba lagi!",
+    codeInfo:"🔐 Kode konfirmasi sudah dikirim ke Notifikasi orang tuamu. Minta kodenya lalu masukkan di bawah ini.",
+    codePlaceholder:"1234",
+    codeSubmit:"Konfirmasi",
+    codeWrong:"Kode salah — tanya lagi ke orang tuamu.",
+    toastBonus10:"+10 menit ditambahkan! Selamat menikmati 🎉",
+    toastBonus15:"+15 menit ditambahkan! Selamat menikmati 🎉",
+    toastCodeSent:"Kode konfirmasi terkirim ke notifikasi orang tua",
+    lockedMsg:"Kamu sudah minta waktu tambahan 2 kali hari ini. Coba lagi besok ya.",
+    notifExtraTitle:"Kode konfirmasi waktu tambahan",
+    notifExtraDesc:"Masukkan kode 1234 di perangkat anak untuk menyetujui tambahan 15 menit.",
+    justNow:"Baru saja"
+  }
+};
+let currentLang = localStorage.getItem('nurva_lang') || 'en';
+function t(key,...a){ const d=I18N[currentLang]||I18N.en; const v=d[key]; return typeof v==='function'?v(...a):v; }
+function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1800); }
+function toggleLangMenu(){ document.getElementById('langMenu').classList.toggle('open'); }
+document.addEventListener('click',e=>{ const w=document.querySelector('.lang-switch'); if(w && !w.contains(e.target)) document.getElementById('langMenu').classList.remove('open'); });
+function setLang(lang){ currentLang=lang; localStorage.setItem('nurva_lang',lang); render(); document.getElementById('langMenu').classList.remove('open'); }
+
+const APP_DEMO=[
+  {icon:'🎮',name:'Games',mins:42},
+  {icon:'📱',name:'Social Media',mins:35},
+  {icon:'🎬',name:'Video / Streaming',mins:28},
+  {icon:'📚',name:'Education',mins:15},
+  {icon:'💬',name:'Messaging',mins:8}
+];
+const WEEK_DEMO=[65,80,45,90,70,110,0]; // minutes, last = today placeholder overridden by real value
+
+function renderChart(todayMins){
+  const dict=I18N[currentLang]||I18N.en;
+  const data=[...WEEK_DEMO]; data[6]=todayMins;
+  const max=Math.max(...data,1);
+  const row=document.getElementById('chartRow');
+  row.innerHTML='';
+  data.forEach((v,i)=>{
+    const col=document.createElement('div'); col.className='bar-col';
+    const bar=document.createElement('div'); bar.className='bar'+(i===6?' today':'');
+    bar.style.height=Math.max(6,(v/max)*100)+'%';
+    const lbl=document.createElement('div'); lbl.className='bar-label'; lbl.textContent=dict.days[i];
+    col.appendChild(bar); col.appendChild(lbl);
+    row.appendChild(col);
+  });
+}
+function renderAppList(){
+  const wrap=document.getElementById('appList');
+  wrap.innerHTML='';
+  const max=Math.max(...APP_DEMO.map(a=>a.mins));
+  APP_DEMO.forEach(a=>{
+    const row=document.createElement('div'); row.className='app-row';
+    row.innerHTML=`
+      <div class="app-icon">${a.icon}</div>
+      <div>
+        <div class="app-name">${a.name}</div>
+        <div class="app-time">${a.mins}m</div>
+      </div>
+      <div class="app-bar-wrap"><div class="app-bar-fill" style="width:${(a.mins/max)*100}%"></div></div>
+    `;
+    wrap.appendChild(row);
+  });
+}
+function saveLimit(){
+  const val=document.getElementById('limitInput').value;
+  if(!val) return;
+  localStorage.setItem('nurva_screen_limit_minutes',val);
+  toast(t('limitSaved',val));
+}
+
+/* ---------- Request extra time: quiz + parent code + daily lockout ---------- */
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function rand(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+let currentQuiz=null;
+
+function getExtraState(){
+  const raw=localStorage.getItem('nurva_extra_time');
+  let st = raw ? JSON.parse(raw) : null;
+  if(!st || st.date!==todayStr()){ st={date:todayStr(),stage:0,bonus:0}; localStorage.setItem('nurva_extra_time',JSON.stringify(st)); }
+  return st;
+}
+function saveExtraState(st){ localStorage.setItem('nurva_extra_time', JSON.stringify(st)); }
+
+function showExtraPanel(which){
+  ['extraIdle','extraQuiz','extraCode','extraLocked'].forEach(id=>{
+    document.getElementById(id).style.display = (id===which) ? (which==='extraLocked'?'flex':'block') : 'none';
+  });
+}
+
+function genQuiz(hard){
+  const a=hard?rand(4,12):rand(2,9);
+  const b=hard?rand(4,12):rand(2,9);
+  const op=hard?'×':'+';
+  currentQuiz={answer: hard ? a*b : a+b};
+  return `${a} ${op} ${b} = ?`;
+}
+
+function startExtraRequest(){
+  const st=getExtraState();
+  if(st.stage>=2){ showExtraPanel('extraLocked'); return; }
+  document.getElementById('quizQuestion').textContent = genQuiz(st.stage===1);
+  document.getElementById('quizAnswer').value='';
+  document.getElementById('quizError').textContent='';
+  showExtraPanel('extraQuiz');
+}
+
+function submitQuizAnswer(){
+  const val=parseInt(document.getElementById('quizAnswer').value,10);
+  if(isNaN(val) || val!==currentQuiz.answer){
+    document.getElementById('quizError').textContent=t('quizWrong');
+    return;
+  }
+  const st=getExtraState();
+  if(st.stage===0){
+    st.stage=1; st.bonus=(st.bonus||0)+10; saveExtraState(st);
+    toast(t('toastBonus10'));
+    showExtraPanel('extraIdle');
+    renderExtraTime();
+  } else {
+    document.getElementById('codeInput').value='';
+    document.getElementById('codeError').textContent='';
+    pushExtraNotification();
+    showExtraPanel('extraCode');
+    toast(t('toastCodeSent'));
+  }
+}
+
+function submitCode(){
+  const val=document.getElementById('codeInput').value.trim();
+  if(val!=='1234'){
+    document.getElementById('codeError').textContent=t('codeWrong');
+    return;
+  }
+  const st=getExtraState();
+  st.stage=2; st.bonus=(st.bonus||0)+15; saveExtraState(st);
+  toast(t('toastBonus15'));
+  showExtraPanel('extraIdle');
+  renderExtraTime();
+}
+
+function pushExtraNotification(){
+  const raw=localStorage.getItem('nurva_pending_notifications');
+  const list = raw ? JSON.parse(raw) : [];
+  list.unshift({
+    type:'warning', icon:'🔐',
+    title_en:'Extra time confirmation code', desc_en:'Enter code 1234 on your child\'s device to approve 15 extra minutes.',
+    title_id:'Kode konfirmasi waktu tambahan', desc_id:'Masukkan kode 1234 di perangkat anak untuk menyetujui tambahan 15 menit.',
+    time:Date.now()
+  });
+  localStorage.setItem('nurva_pending_notifications', JSON.stringify(list.slice(0,20)));
+}
+
+function renderExtraTime(){
+  const st=getExtraState();
+  const btn=document.getElementById('extraBtn');
+  if(st.stage===0){
+    document.getElementById('extraDesc').textContent=t('extraDescStage0');
+    btn.textContent=t('extraBtnStage0');
+  } else if(st.stage===1){
+    document.getElementById('extraDesc').textContent=t('extraDescStage1');
+    btn.textContent=t('extraBtnStage1');
+  } else {
+    document.getElementById('extraDesc').textContent=t('extraDescDone');
+    btn.textContent=t('extraBtnDone');
+  }
+  document.getElementById('extraBonusInfo').textContent = st.bonus>0 ? t('bonusInfo',st.bonus) : '';
+  document.getElementById('quizSub').textContent=t('quizSub');
+  document.getElementById('codeInfo').textContent=t('codeInfo');
+  document.getElementById('lockedMsg').textContent=t('lockedMsg');
+  if(st.stage>=2 && document.getElementById('extraQuiz').style.display==='none' && document.getElementById('extraCode').style.display==='none'){
+    showExtraPanel('extraIdle');
+  }
+}
+function render(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const v=t(el.getAttribute('data-i18n')); if(v!==undefined) el.textContent=v; });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{ const v=t(el.getAttribute('data-i18n-placeholder')); if(v!==undefined) el.setAttribute('placeholder',v); });
+  document.getElementById('langCode').textContent=currentLang.toUpperCase();
+  document.getElementById('langOptEn').classList.toggle('active',currentLang==='en');
+  document.getElementById('langOptId').classList.toggle('active',currentLang==='id');
+  document.documentElement.lang=currentLang;
+
+  let mins=parseInt(localStorage.getItem('nurva_screen_time_minutes')||'0',10);
+  if(!mins){ mins=128; localStorage.setItem('nurva_screen_time_minutes',mins); }
+  const h=Math.floor(mins/60), m=mins%60;
+  document.getElementById('todayValue').textContent = h>0 ? h+'h '+m+'m' : m+'m';
+  renderChart(mins);
+  renderAppList();
+  const limit=localStorage.getItem('nurva_screen_limit_minutes');
+  if(limit) document.getElementById('limitInput').value=limit;
+  renderExtraTime();
+}
+render();
+</script>
+</body>
+</html>

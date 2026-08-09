@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NURVA - Parenting Tips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EAF3FF;--surface:#FFFFFF;--primary:#2E6BF2;--primary-dark:#17399E;--primary-light:#E6EFFE;
+    --success:#2FA872;--success-dark:#1F7C54;--success-bg:#E3F6EC;
+    --warning:#F0A93E;--warning-dark:#B0700E;--warning-bg:#FFF2DD;
+    --text:#182338;--muted:#6C7A93;--border:#E2EAF8;
+    --radius-lg:24px;--radius-md:16px;
+    --shadow:0 12px 30px rgba(23,57,158,0.09);--shadow-sm:0 4px 12px rgba(23,57,158,0.06);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);padding-bottom:60px;position:relative;overflow-x:hidden;}
+  body::before,body::after{content:'';position:fixed;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0;}
+  body::before{width:260px;height:260px;background:var(--success);opacity:.10;top:-60px;right:-80px;}
+  body::after{width:280px;height:280px;background:var(--warning);opacity:.08;bottom:20px;left:-100px;}
+  h1,h2,h3,h4{font-family:'Baloo 2',sans-serif;margin:0;}
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px;position:relative;z-index:1;}
+  .hero{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);border-radius:0 0 32px 32px;padding:18px 18px 50px;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(23,57,158,0.22);}
+  .hero-inner{max-width:520px;margin:0 auto;position:relative;z-index:1;}
+  .topbar{display:flex;align-items:center;gap:12px;}
+  .back-btn{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;text-decoration:none;}
+  .back-btn:hover{background:rgba(255,255,255,0.25);}
+  .hero-title{color:#fff;font-size:20px;}
+  .lang-switch{position:relative;margin-left:auto;}
+  .lang-btn{display:flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.1);color:#fff;font-size:12px;font-weight:700;padding:7px 11px;border-radius:999px;cursor:pointer;}
+  .lang-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--border);padding:6px;min-width:190px;z-index:20;}
+  .lang-menu.open{display:block;}
+  .lang-option{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:11px;font-size:12.5px;font-weight:600;color:var(--text);cursor:pointer;}
+  .lang-option:hover{background:var(--primary-light);}
+  .lang-option.active{background:var(--primary-light);color:var(--primary-dark);}
+  .lang-option.disabled{color:var(--muted);cursor:not-allowed;}
+  .lang-soon{font-size:9px;font-weight:700;background:var(--warning-bg);color:var(--warning-dark);padding:2px 6px;border-radius:999px;}
+  .overlap{margin-top:-34px;}
+  .tip-card{background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow);border:1px solid var(--border);padding:18px;margin-bottom:14px;display:flex;gap:14px;align-items:flex-start;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;}
+  .tip-card:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(23,57,158,0.14);}
+  .tip-icon{width:46px;height:46px;border-radius:14px;background:var(--primary-light);color:var(--primary-dark);display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;}
+  .tip-title{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px;margin-bottom:4px;}
+  .tip-excerpt{font-size:12.5px;color:var(--muted);line-height:1.6;font-weight:500;}
+  .tip-tag{display:inline-block;margin-top:8px;font-size:10px;font-weight:700;background:var(--success-bg);color:var(--success-dark);padding:3px 9px;border-radius:999px;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="topbar">
+      <a class="back-btn" href="javascript:history.back()">←</a>
+      <div class="hero-title" data-i18n="pageTitle">Parenting Tips</div>
+      <div class="lang-switch">
+        <button class="lang-btn" onclick="toggleLangMenu()">🌐 <span id="langCode">EN</span></button>
+        <div class="lang-menu" id="langMenu">
+          <div class="lang-option" id="langOptEn" onclick="setLang('en')">🇬🇧 English</div>
+          <div class="lang-option" id="langOptId" onclick="setLang('id')">🇮🇩 Bahasa Indonesia</div>
+          <div class="lang-option disabled">🇪🇸 Español <span class="lang-soon">Soon</span></div>
+          <div class="lang-option disabled">🇫🇷 Français <span class="lang-soon">Soon</span></div>
+          <div class="lang-option disabled">🇨🇳 中文 <span class="lang-soon">Soon</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap overlap" id="tipList"></div>
+
+<script>
+const I18N = {
+  en:{ pageTitle:"Parenting Tips", tag:"3 min read",
+    tips:[
+      ["⏱️","Setting Healthy Screen Time Limits","Small, consistent daily limits work better than strict rules imposed all at once. Start by agreeing on a number together."],
+      ["💬","Talking About Online Safety","Keep conversations about the internet open and judgment-free so your child feels safe coming to you when something feels off."],
+      ["🧠","Recognizing Digital Overwhelm","Irritability after screen time can be a sign of overstimulation, not just bad behavior. Watch for patterns, not single moments."],
+      ["🤝","Building Trust Instead of Surveillance","Monitoring works best when your child knows about it and understands why — it's about care, not control."],
+      ["🌙","Protecting Sleep From Screens","Blue light and stimulating content before bed can delay sleep. A simple wind-down routine an hour before bedtime helps a lot."]
+    ]
+  },
+  id:{ pageTitle:"Tips Parenting", tag:"Baca 3 menit",
+    tips:[
+      ["⏱️","Menetapkan Batas Screen Time yang Sehat","Batas harian yang kecil dan konsisten lebih efektif daripada aturan ketat yang diterapkan tiba-tiba. Mulai dengan menyepakati angka bersama anak."],
+      ["💬","Membicarakan Keamanan Online","Jaga agar obrolan soal internet tetap terbuka dan tanpa menghakimi, supaya anak merasa aman untuk cerita kalau ada yang tidak nyaman."],
+      ["🧠","Mengenali Tanda Kelelahan Digital","Mudah marah setelah main gadget bisa jadi tanda kelebihan stimulasi, bukan sekadar perilaku nakal. Perhatikan polanya, bukan cuma satu momen."],
+      ["🤝","Membangun Kepercayaan, Bukan Sekadar Mengawasi","Pemantauan paling efektif kalau anak tahu dan paham alasannya — ini soal kepedulian, bukan kontrol."],
+      ["🌙","Menjaga Waktu Tidur dari Layar","Cahaya biru dan konten yang merangsang sebelum tidur bisa menunda kantuk. Rutinitas tenang 1 jam sebelum tidur sangat membantu."]
+    ]
+  }
+};
+let currentLang = localStorage.getItem('nurva_lang') || 'en';
+function t(key){ const d=I18N[currentLang]||I18N.en; return d[key]; }
+function toggleLangMenu(){ document.getElementById('langMenu').classList.toggle('open'); }
+document.addEventListener('click',e=>{ const w=document.querySelector('.lang-switch'); if(w && !w.contains(e.target)) document.getElementById('langMenu').classList.remove('open'); });
+function setLang(lang){ currentLang=lang; localStorage.setItem('nurva_lang',lang); render(); document.getElementById('langMenu').classList.remove('open'); }
+
+function render(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const v=t(el.getAttribute('data-i18n')); if(v!==undefined) el.textContent=v; });
+  document.getElementById('langCode').textContent=currentLang.toUpperCase();
+  document.getElementById('langOptEn').classList.toggle('active',currentLang==='en');
+  document.getElementById('langOptId').classList.toggle('active',currentLang==='id');
+  document.documentElement.lang=currentLang;
+
+  const dict=I18N[currentLang]||I18N.en;
+  const wrap=document.getElementById('tipList');
+  wrap.innerHTML='';
+  dict.tips.forEach(tip=>{
+    const card=document.createElement('div'); card.className='tip-card';
+    card.innerHTML=`
+      <div class="tip-icon">${tip[0]}</div>
+      <div>
+        <div class="tip-title">${tip[1]}</div>
+        <div class="tip-excerpt">${tip[2]}</div>
+        <div class="tip-tag">${dict.tag}</div>
+      </div>
+    `;
+    wrap.appendChild(card);
+  });
+}
+render();
+</script>
+</body>
+</html>

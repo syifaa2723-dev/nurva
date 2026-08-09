@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NURVA - Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EAF3FF;--surface:#FFFFFF;--primary:#2E6BF2;--primary-dark:#17399E;--primary-light:#E6EFFE;
+    --success:#2FA872;--success-dark:#1F7C54;--success-bg:#E3F6EC;
+    --warning:#F0A93E;--warning-dark:#B0700E;--warning-bg:#FFF2DD;
+    --text:#182338;--muted:#6C7A93;--border:#E2EAF8;
+    --radius-lg:24px;--radius-md:16px;
+    --shadow:0 12px 30px rgba(23,57,158,0.09);--shadow-sm:0 4px 12px rgba(23,57,158,0.06);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);padding-bottom:60px;position:relative;overflow-x:hidden;}
+  body::before,body::after{content:'';position:fixed;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0;}
+  body::before{width:260px;height:260px;background:var(--success);opacity:.10;top:-60px;right:-80px;}
+  body::after{width:280px;height:280px;background:var(--warning);opacity:.08;bottom:20px;left:-100px;}
+  h1,h2,h3,h4{font-family:'Baloo 2',sans-serif;margin:0;}
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px;position:relative;z-index:1;}
+  .hero{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);border-radius:0 0 32px 32px;padding:18px 18px 66px;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(23,57,158,0.22);}
+  .hero-inner{max-width:520px;margin:0 auto;position:relative;z-index:1;}
+  .topbar{display:flex;align-items:center;gap:12px;}
+  .back-btn{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;text-decoration:none;}
+  .back-btn:hover{background:rgba(255,255,255,0.25);}
+  .hero-title{color:#fff;font-size:20px;}
+  .lang-switch{position:relative;margin-left:auto;}
+  .lang-btn{display:flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.1);color:#fff;font-size:12px;font-weight:700;padding:7px 11px;border-radius:999px;cursor:pointer;}
+  .lang-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--border);padding:6px;min-width:190px;z-index:20;}
+  .lang-menu.open{display:block;}
+  .lang-option{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:11px;font-size:12.5px;font-weight:600;color:var(--text);cursor:pointer;}
+  .lang-option:hover{background:var(--primary-light);}
+  .lang-option.active{background:var(--primary-light);color:var(--primary-dark);}
+  .lang-option.disabled{color:var(--muted);cursor:not-allowed;}
+  .lang-soon{font-size:9px;font-weight:700;background:var(--warning-bg);color:var(--warning-dark);padding:2px 6px;border-radius:999px;}
+  .overlap{margin-top:-48px;}
+  .profile-card{background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow);border:1px solid var(--border);padding:22px;margin-bottom:16px;text-align:center;}
+  .avatar{width:72px;height:72px;border-radius:50%;background:var(--primary-light);color:var(--primary-dark);display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:28px;margin:0 auto 12px;}
+  .profile-name{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:18px;}
+  .role-badge{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;background:var(--success-bg);color:var(--success-dark);padding:4px 12px;border-radius:999px;}
+  .menu-card{background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow);border:1px solid var(--border);padding:6px;margin-bottom:16px;}
+  .menu-row{display:flex;align-items:center;gap:12px;padding:14px 12px;border-bottom:1px solid var(--border);cursor:pointer;}
+  .menu-row:last-child{border-bottom:none;}
+  .menu-row:hover{background:var(--primary-light);border-radius:12px;}
+  .menu-row .m-icon{width:36px;height:36px;border-radius:11px;background:var(--primary-light);color:var(--primary-dark);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+  .menu-row .m-label{font-weight:700;font-size:13.5px;flex:1;}
+  .menu-row .m-val{font-size:12px;color:var(--muted);font-weight:600;}
+  .menu-row .m-chevron{color:var(--muted);font-size:14px;}
+  .logout-card{background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow);border:1px solid var(--border);padding:6px;margin-bottom:16px;}
+  .logout-row{display:flex;align-items:center;gap:12px;padding:14px 12px;cursor:pointer;color:#C24545;font-weight:700;font-size:13.5px;}
+  .logout-row:hover{background:var(--warning-bg);border-radius:12px;}
+  .footer-mini{text-align:center;font-size:10.5px;color:var(--muted);padding:8px 10px;font-weight:500;line-height:1.6;}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--text);color:#fff;padding:11px 20px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:all .25s ease;pointer-events:none;z-index:50;box-shadow:0 8px 20px rgba(0,0,0,.2);}
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="topbar">
+      <a class="back-btn" href="javascript:history.back()">←</a>
+      <div class="hero-title" data-i18n="pageTitle">Profile</div>
+      <div class="lang-switch">
+        <button class="lang-btn" onclick="toggleLangMenu()">🌐 <span id="langCode">EN</span></button>
+        <div class="lang-menu" id="langMenu">
+          <div class="lang-option" id="langOptEn" onclick="setLang('en')">🇬🇧 English</div>
+          <div class="lang-option" id="langOptId" onclick="setLang('id')">🇮🇩 Bahasa Indonesia</div>
+          <div class="lang-option disabled">🇪🇸 Español <span class="lang-soon">Soon</span></div>
+          <div class="lang-option disabled">🇫🇷 Français <span class="lang-soon">Soon</span></div>
+          <div class="lang-option disabled">🇨🇳 中文 <span class="lang-soon">Soon</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap overlap">
+  <div class="profile-card">
+    <div class="avatar" id="avatarInitial">N</div>
+    <div class="profile-name" id="profileName">NURVA User</div>
+    <div class="role-badge" id="roleBadge">Parent</div>
+  </div>
+
+  <div class="menu-card">
+    <div class="menu-row" onclick="toggleLangMenu()">
+      <div class="m-icon">🌐</div>
+      <div class="m-label" data-i18n="menuLanguage">Language</div>
+      <div class="m-val" id="menuLangVal">English</div>
+      <div class="m-chevron">›</div>
+    </div>
+    <div class="menu-row" onclick="toggleNotif()">
+      <div class="m-icon">🔔</div>
+      <div class="m-label" data-i18n="menuNotifPref">Notification Preferences</div>
+      <div class="m-val" id="notifVal" data-i18n="notifOn">On</div>
+      <div class="m-chevron">›</div>
+    </div>
+    <div class="menu-row" onclick="showAbout()">
+      <div class="m-icon">ℹ️</div>
+      <div class="m-label" data-i18n="menuAbout">About NURVA</div>
+      <div class="m-chevron">›</div>
+    </div>
+  </div>
+
+  <div class="logout-card">
+    <div class="logout-row" onclick="logout()">
+      <div class="m-icon" style="background:var(--warning-bg);">🚪</div>
+      <span data-i18n="logout">Logout</span>
+    </div>
+  </div>
+
+  <div class="footer-mini">
+    🛡️ NURVA Team — SMA Sains Wahid Hasyim Yogyakarta<br>
+    <span data-i18n="footerNote">Educational prototype referencing Indonesian Government Regulation No. 17 of 2025 on Child Protection in the Digital Space.</span>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const I18N = {
+  en:{ pageTitle:"Profile", menuLanguage:"Language", menuNotifPref:"Notification Preferences",
+    notifOn:"On", notifOff:"Off", menuAbout:"About NURVA", logout:"Logout",
+    footerNote:"Educational prototype referencing Indonesian Government Regulation No. 17 of 2025 on Child Protection in the Digital Space.",
+    roleParent:"Parent", roleChild:"Child", defaultName:"NURVA User",
+    aboutMsg:"NURVA is an educational prototype helping families build healthy digital habits together.",
+    notifToastOn:"Notifications turned on", notifToastOff:"Notifications turned off", loggingOut:"Logging out..."
+  },
+  id:{ pageTitle:"Profil", menuLanguage:"Bahasa", menuNotifPref:"Preferensi Notifikasi",
+    notifOn:"Aktif", notifOff:"Nonaktif", menuAbout:"Tentang NURVA", logout:"Keluar",
+    footerNote:"Prototype edukasi mengacu PP Nomor 17 Tahun 2025 tentang Perlindungan Anak di Ranah Digital.",
+    roleParent:"Orang Tua", roleChild:"Anak", defaultName:"Pengguna NURVA",
+    aboutMsg:"NURVA adalah prototype edukasi yang membantu keluarga membangun kebiasaan digital yang sehat bersama.",
+    notifToastOn:"Notifikasi diaktifkan", notifToastOff:"Notifikasi dinonaktifkan", loggingOut:"Logout..."
+  }
+};
+let currentLang = localStorage.getItem('nurva_lang') || 'en';
+function t(key){ const d=I18N[currentLang]||I18N.en; return d[key]; }
+function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1800); }
+function toggleLangMenu(){ document.getElementById('langMenu').classList.toggle('open'); }
+document.addEventListener('click',e=>{ const w=document.querySelector('.lang-switch'); if(w && !w.contains(e.target)) document.getElementById('langMenu').classList.remove('open'); });
+function setLang(lang){ currentLang=lang; localStorage.setItem('nurva_lang',lang); render(); document.getElementById('langMenu').classList.remove('open'); }
+
+function toggleNotif(){
+  const cur = localStorage.getItem('nurva_notif_pref') !== 'off';
+  const next = cur ? 'off' : 'on';
+  localStorage.setItem('nurva_notif_pref', next);
+  render();
+  toast(next==='on' ? t('notifToastOn') : t('notifToastOff'));
+}
+function showAbout(){ toast(t('aboutMsg')); }
+function logout(){ toast(t('loggingOut')); }
+
+function render(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const v=t(el.getAttribute('data-i18n')); if(v!==undefined) el.textContent=v; });
+  document.getElementById('langCode').textContent=currentLang.toUpperCase();
+  document.getElementById('langOptEn').classList.toggle('active',currentLang==='en');
+  document.getElementById('langOptId').classList.toggle('active',currentLang==='id');
+  document.documentElement.lang=currentLang;
+  document.getElementById('menuLangVal').textContent = currentLang==='en' ? 'English' : 'Bahasa Indonesia';
+
+  const notifOn = localStorage.getItem('nurva_notif_pref') !== 'off';
+  document.getElementById('notifVal').textContent = notifOn ? t('notifOn') : t('notifOff');
+
+  const childName = localStorage.getItem('nurva_child_name');
+  const isChild = localStorage.getItem('nurva_child_linked') === 'true' && childName;
+  const displayName = isChild ? childName : t('defaultName');
+  document.getElementById('profileName').textContent = displayName;
+  document.getElementById('avatarInitial').textContent = displayName.charAt(0).toUpperCase();
+  document.getElementById('roleBadge').textContent = isChild ? t('roleChild') : t('roleParent');
+}
+render();
+</script>
+</body>
+</html>
